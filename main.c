@@ -106,15 +106,12 @@ static struct ieee80211_rate rtw_ratetable[] = {
 
 static const struct ieee80211_iface_limit rtw_iface_limits[] = {
 	{
-		.max = 1,
-		.types = BIT(NL80211_IFTYPE_STATION),
+		.max = 2,
+		.types = BIT(NL80211_IFTYPE_STATION) |
+			 BIT(NL80211_IFTYPE_AP) |
+			 BIT(NL80211_IFTYPE_P2P_CLIENT) |
+			 BIT(NL80211_IFTYPE_P2P_GO),
 	},
-	{
-		.max = 1,
-		.types = BIT(NL80211_IFTYPE_AP) |
-                        BIT(NL80211_IFTYPE_P2P_CLIENT) |
-                        BIT(NL80211_IFTYPE_P2P_GO)
-	}
 };
 
 static const struct ieee80211_iface_combination rtw_iface_combs[] = {
